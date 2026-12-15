@@ -181,7 +181,8 @@
     bar.append(heading,date)
     // Curated groups only apply to their matching released file.
     const curated=known.find(row=>row.dataset.versionId===entry.version && row.dataset.integrity===entry.sha256)
-    const groups=curated?.querySelector('.release-notes').cloneNode(true) || groupNotes(entry.notes)
+    const versionOnly=entry.notes.length===1 && entry.notes[0]==='v'+entry.version
+    const groups=versionOnly ? null : curated?.querySelector('.release-notes')?.cloneNode(true) || groupNotes(entry.notes)
     const link=element('a','下载 v'+entry.version+' · '+mb(entry.size),'text-link')
     link.href=entry.url
     link.download=''
@@ -192,7 +193,9 @@
     checksum.append(element('summary','SHA-256 校验值'),element('code',entry.sha256),copyButton)
     const actions=element('div','','release-actions')
     actions.append(link,checksum)
-    card.append(bar,groups,actions)
+    card.append(bar)
+    if (groups) card.append(groups)
+    card.append(actions)
     return card
   }
   async function refresh() {
