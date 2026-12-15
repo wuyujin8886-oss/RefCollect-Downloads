@@ -210,8 +210,8 @@
       if(!Array.isArray(data.releases)||!data.releases.every(valid))throw Error()
       const latest=data.releases.find(r=>r.version===data.latest)
       if(!latest)throw Error()
-      const others=data.releases.filter(r=>r!==latest).sort((a,b)=>b.publishedAt.localeCompare(a.publishedAt)||b.version.localeCompare(a.version,'en',{numeric:true}))
-      $('#releases').replaceChildren(...[latest,...others].map(r=>renderRelease(r,data.latest)))
+      // Archived notes are static text. Never recreate retired Windows links from a stale catalogue.
+      $('#releases').replaceChildren(renderRelease(latest,data.latest))
       $('[data-version]').textContent='v'+data.latest
       $('#package-size').textContent=' · '+mb(latest.size)
     } catch {
