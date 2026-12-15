@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">参考收藏 · 蓝版纯黑</title>
+  <defs>
+    <mask id="cards" maskUnits="userSpaceOnUse" width="64" height="64">
+      <path fill="white" d="m16 9 39 15-11 29L6 39Z"/>
+      <path fill="white" stroke="black" stroke-width="5" stroke-linejoin="round" paint-order="stroke" d="m5 26 39 10 11 4-4 16L3 43Z"/>
+      <path fill="white" stroke="black" stroke-width="5" stroke-linejoin="round" paint-order="stroke" d="m15 17 36-6 8 7 1 19-43 8Z"/>
+      <circle fill="black" cx="51.5" cy="20.5" r="5.5"/>
+    </mask>
+  </defs>
+  <rect width="64" height="64" fill="#000000" mask="url(#cards)"/>
+</svg>
