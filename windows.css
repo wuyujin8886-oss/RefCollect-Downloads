@@ -26,3 +26,10 @@
   height: 8px;
   accent-color: var(--green);
 }
+
+#windows-transfer [data-transfer-detail]:not(:empty) {
+  display: block;
+  margin-top: 6px;
+  color: var(--dim);
+  font-size: 13px;
+}
